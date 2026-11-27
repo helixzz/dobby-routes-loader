@@ -62,7 +62,7 @@ log_err()   { logger -t "$LOG_TAG" -p user.err     -- "$*" 2>/dev/null || true; 
 
 die() { log_err "$*"; exit 1; }
 
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 cleanup() {
     [[ -n "${TMPDIR_WORK}" && -d "${TMPDIR_WORK}" ]] && rm -rf "${TMPDIR_WORK}"
 }
